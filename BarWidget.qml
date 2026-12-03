@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 // Single source of truth for the security-critical validators and command
 // builders. This file is the SAME one the node test suite exercises, so the
@@ -40,7 +41,7 @@ Panel {
     property var _monitorsCaptured: []
 
     // NOTE: the hand-rolled hoverBg / selectedBg / deleteBg fills that lived here
-    // are gone. They painted panel chrome with Color.bar.* - the BAR surface,
+    // are gone. They painted panel chrome with Commons.Color.bar.* - the BAR surface,
     // not the popup surface - which is why every row read as the same flat
     // shade as the background. CursorSurface and PanelActionButton now supply
     // themed fills from the palette directly, so there is nothing to hand-roll.
@@ -275,7 +276,7 @@ Panel {
                 iconComponent: Component {
                     Text {
                         text: root.isSnapshotting ? "󰓦" : root.isRestoring ? "󰅧" : "󰆞"
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: Style.font.family
                         font.pixelSize: Style.font.display
                     }
@@ -297,7 +298,7 @@ Panel {
                 text: root.isSnapshotting ? "Capturing..."
                     : root.isRestoring ? "Restoring..."
                     : "Take Snapshot"
-                foreground: Color.foreground
+                foreground: Commons.Color.foreground
                 onClicked: root.doSnapshot()
             }
 
@@ -364,7 +365,7 @@ Panel {
 
                         Text {
                             text: root.profileIconFor(modelData)
-                            color: Qt.darker(Color.foreground, 1.4)
+                            color: Qt.darker(Commons.Color.foreground, 1.4)
                             font.family: Style.font.family
                             font.pixelSize: Style.font.icon
                             Layout.alignment: Qt.AlignVCenter
@@ -372,7 +373,7 @@ Panel {
 
                         Text {
                             text: modelData
-                            color: Color.foreground
+                            color: Commons.Color.foreground
                             font.family: Style.font.family
                             font.pixelSize: Style.font.body
                             Layout.alignment: Qt.AlignVCenter
@@ -384,8 +385,8 @@ Panel {
                             iconText: "󰆴"
                             // Themed destructive tint instead of the old
                             // hardcoded #663333, which ignored the palette.
-                            hoverColor: Color.urgent
-                            foreground: Qt.darker(Color.foreground, 1.4)
+                            hoverColor: Commons.Color.urgent
+                            foreground: Qt.darker(Commons.Color.foreground, 1.4)
                             enabled: !profileRow.busy
                             tooltipText: "Delete profile"
                             onClicked: root.confirmDelete(modelData)
@@ -404,7 +405,7 @@ Panel {
                 Text {
                     width: parent.width
                     text: "No profiles yet"
-                    color: Color.foreground
+                    color: Commons.Color.foreground
                     font.family: Style.font.family
                     font.pixelSize: Style.font.body
                     font.bold: true
@@ -414,7 +415,7 @@ Panel {
                 Text {
                     width: parent.width
                     text: "Take a snapshot to save your current window layout."
-                    color: Qt.darker(Color.foreground, 1.5)
+                    color: Qt.darker(Commons.Color.foreground, 1.5)
                     font.family: Style.font.family
                     font.pixelSize: Style.font.caption
                     wrapMode: Text.WordWrap
@@ -430,7 +431,7 @@ Panel {
                 width: parent.width
                 text: root.lastAction
                 visible: root.lastAction !== ""
-                color: Qt.darker(Color.foreground, 1.4)
+                color: Qt.darker(Commons.Color.foreground, 1.4)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.bodySmall
                 font.italic: true
@@ -454,7 +455,7 @@ Panel {
                 iconComponent: Component {
                     Text {
                         text: "󰅧"
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: Style.font.family
                         font.pixelSize: Style.font.display
                     }
